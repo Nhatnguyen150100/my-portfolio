@@ -3,7 +3,6 @@ import { CountUp } from '@/components/ui/count-up';
 import { FadeIn } from '@/components/ui/fade-in';
 import { Magnetic } from '@/components/ui/magnetic';
 import { Typewriter } from '@/components/ui/typewriter';
-import { HeroOrbLazy } from '@/modules/home/components/HeroOrbLazy';
 import { PROFILE, RESUME_URL } from '@/modules/home/data/portfolio';
 import { Download } from 'lucide-react';
 import Image from 'next/image';
@@ -14,12 +13,7 @@ export function HeroSection() {
       <div className="hero-panel relative flex min-h-[calc(100dvh-1.5rem)] flex-col justify-center overflow-hidden rounded-[28px] px-6 pt-28 pb-16 sm:px-10 md:rounded-[40px] md:px-16 md:pt-24">
         <div aria-hidden className="aurora" />
 
-        <div
-          aria-hidden
-          className="hero-grid pointer-events-none absolute inset-y-0 right-0 z-0 w-full md:w-[62%]"
-        />
-
-        <div className="relative mx-auto grid w-full max-w-350 items-center gap-12 md:grid-cols-[1.15fr_1fr]">
+        <div className="relative mx-auto grid w-full max-w-350 items-center gap-10 md:grid-cols-[1.4fr_1fr] md:gap-12">
           <div className="max-w-auto">
             <Typewriter
               segments={[
@@ -88,25 +82,23 @@ export function HeroSection() {
             </FadeIn>
           </div>
 
-          <FadeIn delay={0.15} y={0} className="relative isolate">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[115%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 blur-[90px]"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(157,92,255,0.5) 0%, rgba(93,255,255,0.16) 48%, transparent 70%)',
-              }}
-            />
-            <HeroOrbLazy className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[95%] -translate-x-1/2 -translate-y-1/2" />
-            <div className="relative mx-auto aspect-4/3 w-full max-w-170">
-              <Image
-                src={PROFILE.portrait}
-                alt="Portrait of Nhat Nguyen"
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 680px"
-                className="object-contain object-bottom drop-shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
-              />
+          {/* Avatar: circular photo with a thin accent-gradient ring. */}
+          <FadeIn
+            delay={0.15}
+            y={0}
+            className="order-first flex justify-center md:order-none md:justify-end"
+          >
+            <div className="bg-gradient-accent aspect-square w-full max-w-50 rounded-full p-0.75 shadow-[0_24px_60px_-20px_rgba(174,12,167,0.45)] sm:max-w-60 md:max-w-85 lg:max-w-100">
+              <div className="relative size-full overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_35%,var(--surface-strong),var(--background-elevated))]">
+                <Image
+                  src={PROFILE.avatar}
+                  alt="Portrait of Nhat Nguyen"
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 200px, (max-width: 1024px) 340px, 400px"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </FadeIn>
         </div>

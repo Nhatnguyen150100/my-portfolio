@@ -128,17 +128,6 @@ body {
   );
 }
 
-/* Faint grid pattern used behind the hero portrait */
-.bg-grid {
-  background-image: linear-gradient(
-      to right,
-      rgba(255, 255, 255, 0.05) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 99px 116px;
-}
-
 /*
   Rounded hero panel — the dark, top-lit card the whole hero sits on
   in the Figma design (Rectangle 4). Subtle gradient body, a hairline
@@ -154,31 +143,6 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.65), inset 0 1px 0
     rgba(255, 255, 255, 0.08);
-}
-
-/*
-  Ruled grid confined to the portrait area (Figma "Patern" lines).
-  Same 99×116 cell as .bg-grid but masked to a soft ellipse so the
-  lines fade out toward the edges instead of tiling the whole panel.
-*/
-.hero-grid {
-  background-image: linear-gradient(
-      to right,
-      rgba(255, 255, 255, 0.07) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 99px 116px;
-  -webkit-mask-image: radial-gradient(
-    ellipse 75% 85% at 68% 42%,
-    black 38%,
-    transparent 74%
-  );
-  mask-image: radial-gradient(
-    ellipse 75% 85% at 68% 42%,
-    black 38%,
-    transparent 74%
-  );
 }
 
 /*
