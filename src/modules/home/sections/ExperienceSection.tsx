@@ -1,6 +1,7 @@
 import { Container } from '@/components/layout/Container';
 import { FadeIn } from '@/components/ui/fade-in';
 import { SectionHeading } from '@/components/ui/section-heading';
+import { TimelineRail } from '@/modules/home/components/TimelineRail';
 import {
   CERTIFICATIONS,
   EDUCATION,
@@ -87,11 +88,11 @@ function TimelineColumn({
           {label}
         </h3>
 
-        <ol className="relative mt-6 border-l border-border pl-6">
+        <TimelineRail>
           {items.map((item) => (
             <TimelineRow key={`${item.org}-${item.period}`} item={item} />
           ))}
-        </ol>
+        </TimelineRail>
       </div>
     </FadeIn>
   );
@@ -101,7 +102,7 @@ function TimelineRow({ item }: { item: TimelineItem }) {
   return (
     <li className="relative pb-9 last:pb-0">
       {/* Dot on the rail */}
-      <span className="absolute -left-[31px] top-1.5 size-3 rounded-full bg-gradient-accent ring-4 ring-background" />
+      <span className="absolute -left-[30px] top-1.5 size-3 rounded-full bg-gradient-accent ring-4 ring-background" />
 
       {item.period ? (
         <p className="text-gradient font-mono text-[13px] font-semibold">
