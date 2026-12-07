@@ -82,23 +82,21 @@ export function HeroSection() {
             </FadeIn>
           </div>
 
-          {/* Avatar: square photo with a thin accent-gradient frame. */}
+          {/* Avatar: plain photo, no frame. */}
           <FadeIn
             delay={0.15}
             y={0}
             className="order-first flex justify-center md:order-none md:justify-end"
           >
-            <div className="bg-gradient-accent aspect-square w-full max-w-50 p-0.75 shadow-[0_24px_60px_-20px_rgba(174,12,167,0.45)] sm:max-w-60 md:max-w-85 lg:max-w-100">
-              <div className="relative size-full overflow-hidden bg-[radial-gradient(circle_at_50%_35%,var(--surface-strong),var(--background-elevated))]">
-                <Image
-                  src={PROFILE.avatar}
-                  alt="Portrait of Nhat Nguyen"
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 200px, (max-width: 1024px) 340px, 400px"
-                  className="object-cover"
-                />
-              </div>
+            <div className="relative aspect-square w-full max-w-50 sm:max-w-60 md:max-w-85 lg:max-w-100">
+              <Image
+                src={PROFILE.avatar}
+                alt="Portrait of Nhat Nguyen"
+                fill
+                priority
+                sizes="(max-width: 640px) 200px, (max-width: 1024px) 340px, 400px"
+                className="object-cover"
+              />
             </div>
           </FadeIn>
         </div>
