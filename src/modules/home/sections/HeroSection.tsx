@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { CountUp } from '@/components/ui/count-up';
 import { FadeIn } from '@/components/ui/fade-in';
+import { Magnetic } from '@/components/ui/magnetic';
 import { Typewriter } from '@/components/ui/typewriter';
 import { PROFILE, RESUME_URL } from '@/modules/home/data/portfolio';
 import { Download } from 'lucide-react';
@@ -48,9 +49,11 @@ export function HeroSection() {
 
             <FadeIn delay={0.55}>
               <div className="mt-9 flex flex-wrap gap-4">
-                <Button asChild>
-                  <a href="#contact">Contact me</a>
-                </Button>
+                <Magnetic>
+                  <Button asChild>
+                    <a href="#contact">Contact me</a>
+                  </Button>
+                </Magnetic>
                 {RESUME_URL ? (
                   <Button asChild variant="outline">
                     <a href={RESUME_URL} download>
