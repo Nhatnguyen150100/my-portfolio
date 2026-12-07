@@ -1,10 +1,14 @@
 import { Container } from '@/components/layout/Container';
 import { FadeIn } from '@/components/ui/fade-in';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { ProjectCard } from '@/modules/home/components/ProjectCard';
+import { cn } from '@/lib/utils';
+import { ProjectBentoCard } from '@/modules/home/components/ProjectBentoCard';
 import { PROJECTS } from '@/modules/home/data/portfolio';
+import { getBentoSizes } from '@/modules/home/lib/bento';
 
 export function WorkSection() {
+  const sizes = getBentoSizes(PROJECTS.length);
+
   return (
     <section
       id="work"
@@ -25,15 +29,18 @@ export function WorkSection() {
           />
         </FadeIn>
 
-        <div className="mt-16 flex flex-col gap-20 md:gap-24">
+        <ul className="mt-14 grid gap-6 md:grid-cols-2">
           {PROJECTS.map((project, index) => (
-            <ProjectCard
-              key={`${project.title}-${index}`}
-              project={project}
-              reversed={index % 2 === 1}
-            />
+            <li
+              key={project.title}
+              className={cn(sizes[index] === 'featured' && 'md:col-span-2')}
+            >
+              <FadeIn delay={0.05 * (index % 2)} className="h-full">
+                <ProjectBentoCard project={project} size={sizes[index]} />
+              </FadeIn>
+            </li>
           ))}
-        </div>
+        </ul>
       </Container>
     </section>
   );
