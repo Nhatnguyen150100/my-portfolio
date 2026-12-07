@@ -3,6 +3,7 @@ import { CountUp } from '@/components/ui/count-up';
 import { FadeIn } from '@/components/ui/fade-in';
 import { Magnetic } from '@/components/ui/magnetic';
 import { Typewriter } from '@/components/ui/typewriter';
+import { HeroOrbLazy } from '@/modules/home/components/HeroOrbLazy';
 import { PROFILE, RESUME_URL } from '@/modules/home/data/portfolio';
 import { Download } from 'lucide-react';
 import Image from 'next/image';
@@ -96,6 +97,7 @@ export function HeroSection() {
                   'radial-gradient(circle, rgba(157,92,255,0.5) 0%, rgba(93,255,255,0.16) 48%, transparent 70%)',
               }}
             />
+            <HeroOrbLazy className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[95%] -translate-x-1/2 -translate-y-1/2" />
             <div className="relative mx-auto aspect-4/3 w-full max-w-170">
               <Image
                 src={PROFILE.portrait}
