@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import { CountUp } from '@/components/ui/count-up';
 import { FadeIn } from '@/components/ui/fade-in';
 import { Typewriter } from '@/components/ui/typewriter';
 import { PROFILE, RESUME_URL } from '@/modules/home/data/portfolio';
@@ -71,7 +72,11 @@ export function HeroSection() {
                   <div key={stat.label} className="flex flex-col-reverse">
                     <dt className="text-[13px] text-hint">{stat.label}</dt>
                     <dd className="text-gradient font-display text-[30px] font-bold leading-tight">
-                      {stat.value}
+                      {stat.countUp ? (
+                        <CountUp value={stat.value} />
+                      ) : (
+                        stat.value
+                      )}
                     </dd>
                   </div>
                 ))}

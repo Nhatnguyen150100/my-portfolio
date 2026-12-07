@@ -35,9 +35,10 @@ export const PROFILE = {
   portrait: '/images/portrait.webp',
   /** Quick facts shown under the hero copy. */
   stats: [
-    { value: '2021', label: 'Shipping software since' },
-    { value: '3', label: 'Companies' },
-    { value: '3', label: 'Featured projects' },
+    // A year should not count up from 0.
+    { value: '2021', label: 'Shipping software since', countUp: false },
+    { value: '3', label: 'Companies', countUp: true },
+    { value: '3', label: 'Featured projects', countUp: true },
   ],
 } as const;
 
