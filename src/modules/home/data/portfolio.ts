@@ -270,7 +270,7 @@ export const EXPERIENCE: TimelineItem[] = [
     tags: ['Vue.js', 'TypeScript', 'Flutter', 'Firebase', 'REST API'],
   },
   {
-    title: 'Software Developer',
+    title: 'Fullstack Developer',
     org: 'Medbrain Vietnam',
     kind: 'Part-time',
     period: 'Oct 2021 — Aug 2023',
