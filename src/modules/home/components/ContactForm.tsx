@@ -25,19 +25,15 @@ export function ContactForm() {
     formState: { errors, isSubmitting },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { name: '', email: '', message: '' },
+    defaultValues: { name: '', email: '', message: '', company: '' },
   });
 
   const onSubmit = async (values: ContactFormValues) => {
     setStatus('idle');
     setErrorMessage('');
 
-    // Include the honeypot value so the server can filter bots.
-    const honeypot =
-      (document.getElementById('contact-company') as HTMLInputElement | null)
-        ?.value ?? '';
-
-    const result = await sendContactMessage({ ...values, company: honeypot });
+    // `values.company` is the honeypot; the server drops bot submissions.
+    const result = await sendContactMessage(values);
 
     if (result.ok) {
       setStatus('success');
@@ -77,9 +73,8 @@ export function ContactForm() {
 
         {/* Honeypot — hidden from users, only bots fill it. */}
         <input
-          id="contact-company"
           type="text"
-          name="company"
+          {...register('company')}
           tabIndex={-1}
           autoComplete="off"
           aria-hidden="true"
@@ -96,12 +91,14 @@ export function ContactForm() {
         </Button>
 
         {status === 'success' ? (
-          <p className="text-sm text-accent-cyan">
+          <output className="text-sm text-accent-cyan">
             Thanks! Your message has been sent — I'll get back to you soon.
-          </p>
+          </output>
         ) : null}
         {status === 'error' ? (
-          <p className="text-sm text-red-400">{errorMessage}</p>
+          <p role="alert" className="text-sm text-red-400">
+            {errorMessage}
+          </p>
         ) : null}
       </div>
     </form>

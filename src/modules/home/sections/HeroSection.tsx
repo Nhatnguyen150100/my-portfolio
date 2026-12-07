@@ -1,7 +1,8 @@
 import { Button } from '@/components/ui/button';
 import { FadeIn } from '@/components/ui/fade-in';
 import { Typewriter } from '@/components/ui/typewriter';
-import { PROFILE } from '@/modules/home/data/portfolio';
+import { PROFILE, RESUME_URL } from '@/modules/home/data/portfolio';
+import { Download } from 'lucide-react';
 import Image from 'next/image';
 
 export function HeroSection() {
@@ -42,19 +43,46 @@ export function HeroSection() {
                   speed: 60,
                   startGap: 250,
                 },
-                {
-                  text: PROFILE.bio,
-                  className: 'text-[18px] leading-7.5 text-foreground/80',
-                  wrapperClassName: 'mt-6',
-                  speed: 14,
-                  startGap: 250,
-                },
               ]}
             />
-            <FadeIn delay={0.24}>
-              <Button asChild className="mt-9">
-                <a href="#contact">Contact</a>
-              </Button>
+            {/* Bio fades in instead of typing so it's readable immediately. */}
+            <FadeIn delay={0.4}>
+              <p className="mt-6 max-w-2xl text-[17px] leading-7.5 text-foreground/80 md:text-[18px]">
+                {PROFILE.bio}
+              </p>
+            </FadeIn>
+
+            <FadeIn delay={0.55}>
+              <div className="mt-9 flex flex-wrap gap-4">
+                <Button asChild>
+                  <a href="#contact">Contact me</a>
+                </Button>
+                {RESUME_URL ? (
+                  <Button asChild variant="outline">
+                    <a href={RESUME_URL} download>
+                      <Download className="mr-2 size-5" aria-hidden />
+                      Download CV
+                    </a>
+                  </Button>
+                ) : (
+                  <Button asChild variant="outline">
+                    <a href="#work">View projects</a>
+                  </Button>
+                )}
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={0.7}>
+              <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+                {PROFILE.stats.map((stat) => (
+                  <div key={stat.label} className="flex flex-col-reverse">
+                    <dt className="text-[13px] text-hint">{stat.label}</dt>
+                    <dd className="text-gradient font-display text-[30px] font-bold leading-tight">
+                      {stat.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </FadeIn>
           </div>
 

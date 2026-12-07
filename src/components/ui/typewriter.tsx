@@ -20,7 +20,8 @@ export type TypewriterSegment = {
   startGap?: number;
 };
 
-const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+const wait = (ms: number) =>
+  new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 function Caret() {
   return (
@@ -28,17 +29,27 @@ function Caret() {
       aria-hidden
       className="ml-0.5 inline-block h-[0.85em] w-[3px] translate-y-[0.1em] rounded-full bg-foreground/70 align-baseline"
       animate={{ opacity: [1, 1, 0, 0] }}
-      transition={{ duration: 0.9, repeat: Number.POSITIVE_INFINITY, times: [0, 0.5, 0.5, 1], ease: 'linear' }}
+      transition={{
+        duration: 0.9,
+        repeat: Number.POSITIVE_INFINITY,
+        times: [0, 0.5, 0.5, 1],
+        ease: 'linear',
+      }}
     />
   );
 }
 
+/**
+ * Types each segment out in sequence. The full text is always present in the
+ * DOM (as an `sr-only` span) so screen readers and crawlers read it at once;
+ * the animated copy is purely visual.
+ */
 export function Typewriter({ segments }: { segments: TypewriterSegment[] }) {
   const prefersReducedMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [count, setCount] = useState(0);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `segments` is a fresh array literal on every render; depending on it would restart the animation each time. It is treated as static for the component's lifetime.
   useEffect(() => {
     if (prefersReducedMotion) {
       setIndex(segments.length);
@@ -76,11 +87,18 @@ export function Typewriter({ segments }: { segments: TypewriterSegment[] }) {
         const Tag = (seg.as ?? 'p') as React.ElementType;
         const full = seg.text;
         const typedLength =
-          prefersReducedMotion || j < index ? full.length : j === index ? count : 0;
-        const showCaret = !prefersReducedMotion && j === index && index < segments.length;
+          prefersReducedMotion || j < index
+            ? full.length
+            : j === index
+              ? count
+              : 0;
+        const showCaret =
+          !prefersReducedMotion && j === index && index < segments.length;
 
         return (
-          <Tag key={j} aria-label={full} className={cn('relative', seg.wrapperClassName)}>
+          <Tag key={full} className={cn('relative', seg.wrapperClassName)}>
+            <span className="sr-only">{full}</span>
+            {/* Invisible copy reserves the final layout so nothing shifts. */}
             <span aria-hidden className={cn('invisible', seg.className)}>
               {full}
             </span>

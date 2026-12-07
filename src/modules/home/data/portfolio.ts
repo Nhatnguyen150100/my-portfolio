@@ -1,4 +1,24 @@
-import { Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import {
+  Database,
+  Github,
+  Layout,
+  Linkedin,
+  type LucideIcon,
+  Mail,
+  MapPin,
+  Phone,
+  Server,
+  Smartphone,
+  Wrench,
+} from 'lucide-react';
+
+export const CONTACT_EMAIL = 'nhatnguyen150100@gmail.com';
+
+/**
+ * Path to a downloadable CV under /public (e.g. '/cv-nhat-nguyen.pdf').
+ * Leave `undefined` to hide the "Download CV" buttons.
+ */
+export const RESUME_URL: string | undefined = undefined;
 
 export const NAV_LINKS = [
   { label: 'HOME', href: '#home' },
@@ -11,22 +31,93 @@ export const NAV_LINKS = [
 export const PROFILE = {
   firstName: "Hi, I'm Nhat Nguyen",
   role: 'Software Engineer',
-  bio: `Software Engineer specializing in React, Next.js, Node.js, NestJS, and Spring Boot. 
-I enjoy building scalable web applications with clean architecture, intuitive user experiences, 
-and maintainable code. Recently, I've also been exploring AI-powered applications, automation, 
-and modern developer tools to create smarter software solutions.`,
-  portrait: '/images/portrait.png',
+  bio: "Software Engineer specializing in React, Next.js, Node.js, NestJS, and Spring Boot. I enjoy building scalable web applications with clean architecture, intuitive user experiences, and maintainable code. Recently, I've also been exploring AI-powered applications, automation, and modern developer tools to create smarter software solutions.",
+  portrait: '/images/portrait.webp',
+  /** Quick facts shown under the hero copy. */
+  stats: [
+    { value: '2021', label: 'Shipping software since' },
+    { value: '3', label: 'Companies' },
+    { value: '3', label: 'Featured projects' },
+  ],
 } as const;
 
-export const ABOUT_TEXT = `
-I'm a Software Engineer passionate about building modern web applications from frontend to backend.
+/** One string per rendered paragraph. */
+export const ABOUT_PARAGRAPHS = [
+  "I'm a Software Engineer passionate about building modern web applications from frontend to backend.",
+  'My primary stack includes React, Next.js, TypeScript, Tailwind CSS, Node.js, NestJS, Java Spring Boot, MongoDB, PostgreSQL, and Redis. I enjoy designing scalable systems, building REST APIs, and creating responsive user interfaces with a strong focus on performance and maintainability.',
+  "Beyond traditional web development, I'm actively exploring AI application development, LLM integrations, workflow automation, and developer tooling. I believe great software is not only functional but also simple, reliable, and enjoyable to use.",
+  'Outside of coding, I enjoy learning new technologies, creating technical content, exploring AI trends, and continuously improving my engineering skills.',
+] as const;
 
-My primary stack includes React, Next.js, TypeScript, Tailwind CSS, Node.js, NestJS, Java Spring Boot, MongoDB, PostgreSQL, and Redis. I enjoy designing scalable systems, building REST APIs, and creating responsive user interfaces with a strong focus on performance and maintainability.
+export type SkillGroup = {
+  label: string;
+  icon: LucideIcon;
+  skills: string[];
+};
 
-Beyond traditional web development, I'm actively exploring AI application development, LLM integrations, workflow automation, and developer tooling. I believe great software is not only functional but also simple, reliable, and enjoyable to use.
-
-Outside of coding, I enjoy learning new technologies, creating technical content, exploring AI trends, and continuously improving my engineering skills.
-`;
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    label: 'Frontend',
+    icon: Layout,
+    skills: [
+      'React',
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Radix UI',
+      'TanStack Query',
+      'Zustand',
+      'Redux Toolkit',
+      'React Hook Form',
+      'Zod',
+      'Vue.js',
+    ],
+  },
+  {
+    label: 'Mobile',
+    icon: Smartphone,
+    skills: ['React Native', 'Expo', 'Flutter'],
+  },
+  {
+    label: 'Backend',
+    icon: Server,
+    skills: [
+      'Node.js',
+      'Express',
+      'NestJS',
+      'Java',
+      'Spring Boot',
+      'Spring Security',
+      'REST API',
+      'JWT',
+    ],
+  },
+  {
+    label: 'Database',
+    icon: Database,
+    skills: [
+      'PostgreSQL',
+      'MySQL',
+      'MongoDB',
+      'Redis',
+      'JPA / Hibernate',
+      'Flyway',
+    ],
+  },
+  {
+    label: 'Tools & AI',
+    icon: Wrench,
+    skills: [
+      'Docker',
+      'Git',
+      'Firebase',
+      'Vercel',
+      'LLM APIs',
+      'Workflow automation',
+    ],
+  },
+];
 
 export type Project = {
   title: string;
@@ -42,11 +133,11 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    tag: 'Personal · Software',
+    tag: 'Full-stack · Healthcare SaaS · Live',
     title: 'MyCeph — Orthodontic Cloud Platform',
     description:
       "A personal side project I designed, built and deployed on my own from end to end. A cloud web app that helps orthodontic clinics manage patients, treatment progress, appointments and clinical records — with a React/TypeScript frontend and a Node.js + MongoDB API. It's live and open source.",
-    image: '/images/project-1.png',
+    image: '/images/project-1.webp',
     tech: ['React', 'TypeScript', 'Node.js', 'MongoDB'],
     links: {
       demo: 'https://myceph.vercel.app',
@@ -55,11 +146,11 @@ export const PROJECTS: Project[] = [
   },
 
   {
-    tag: 'Software',
+    tag: 'Full-stack · Mobile & Web',
     title: 'English Academy',
     description:
       'A full-stack English learning platform featuring a React Native (Expo) mobile app, a React web application, and a Node.js backend. The platform offers interactive courses, online exams, AI-assisted learning, blogging, gamification, multilingual support, and premium subscriptions.',
-    image: '/images/project-2.png',
+    image: '/images/project-2.webp',
     tech: [
       'React Native',
       'Expo',
@@ -76,11 +167,11 @@ export const PROJECTS: Project[] = [
   },
 
   {
-    tag: 'Backend',
+    tag: 'Backend · Architecture',
     title: 'Enterprise Spring Boot Boilerplate',
     description:
       'Designed and developed an enterprise-grade backend architecture using Spring Boot and Java. Implemented secure JWT authentication, role-based access control, Redis caching, database versioning with Flyway, RESTful APIs, monitoring, and scalable application patterns for modern cloud-ready services.',
-    image: '/images/project-3.png',
+    image: '/images/project-3.webp',
     tech: [
       'Java',
       'Spring Boot',
@@ -107,8 +198,8 @@ export const CONTACT_INFO = [
   },
   {
     icon: Mail,
-    label: 'nhatnguyen150100@gmail.com',
-    href: 'mailto:nhatnguyen150100@gmail.com',
+    label: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
   },
   {
     icon: MapPin,

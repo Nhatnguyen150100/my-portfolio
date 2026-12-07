@@ -33,21 +33,25 @@ export function ContactSection() {
             </div>
 
             <ul className="flex flex-col gap-5">
-              {CONTACT_INFO.map(({ icon: Icon, label, href }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    className="group flex items-center gap-4 text-foreground/90 transition-colors hover:text-foreground"
-                    rel="noreferrer"
-                  >
-                    <span className="flex size-9 items-center justify-center rounded-full bg-gradient-accent">
-                      <Icon className="size-4 text-white" />
-                    </span>
-                    <span className="text-[16px]">{label}</span>
-                  </a>
-                </li>
-              ))}
+              {CONTACT_INFO.map(({ icon: Icon, label, href }) => {
+                // Only web links open a new tab; tel:/mailto: hand off to apps.
+                const external = href.startsWith('http');
+                return (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noopener noreferrer' : undefined}
+                      className="group flex items-center gap-4 text-foreground/90 transition-colors hover:text-foreground"
+                    >
+                      <span className="flex size-9 items-center justify-center rounded-full bg-gradient-accent">
+                        <Icon className="size-4 text-white" />
+                      </span>
+                      <span className="text-[16px]">{label}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </FadeIn>
 

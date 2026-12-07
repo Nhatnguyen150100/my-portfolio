@@ -1,20 +1,21 @@
+import { MotionProvider } from '@/components/providers/motion-provider';
 import { inter, josefinSans } from '@/lib/fonts';
-import type { Metadata } from 'next';
+import { SITE } from '@/lib/site';
+import { CONTACT_EMAIL, SOCIAL_LINKS } from '@/modules/home/data/portfolio';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
-    default: 'Nhat Nguyen | Software Engineer',
-    template: '%s | Nhat Nguyen',
+    default: SITE.title,
+    template: `%s | ${SITE.name}`,
   },
-
-  description:
-    'Software Engineer specializing in React, Next.js, Node.js, NestJS, Spring Boot, and AI-powered applications. Passionate about building scalable web applications with modern technologies.',
-
+  description: SITE.description,
   keywords: [
     'Nhat Nguyen',
     'Software Engineer',
-    'Software Engineer',
+    'Frontend Developer',
     'React Developer',
     'Next.js',
     'TypeScript',
@@ -27,67 +28,34 @@ export const metadata: Metadata = {
     'Redis',
     'Docker',
     'AI Engineer',
-    'OpenAI',
     'Portfolio',
+    'Hanoi',
   ],
-
-  authors: [
-    {
-      name: 'Nhat Nguyen',
-    },
-  ],
-
-  creator: 'Nhat Nguyen',
-
-  publisher: 'Nhat Nguyen',
-
-  metadataBase: new URL('https://your-domain.com'),
-
-  alternates: {
-    canonical: '/',
-  },
-
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  alternates: { canonical: '/' },
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
     shortcut: '/icon.svg',
-    apple: '/icon.svg',
+    apple: '/apple-touch-icon.png',
   },
-
+  // og:image / twitter:image come from `app/opengraph-image.tsx`.
   openGraph: {
-    title: 'Nhat Nguyen | Software Engineer',
-
+    title: SITE.title,
     description:
       'Software Engineer specializing in React, Next.js, NestJS, Spring Boot, and modern AI applications.',
-
-    url: 'https://your-domain.com',
-
-    siteName: 'Nhat Nguyen Portfolio',
-
+    url: '/',
+    siteName: `${SITE.name} Portfolio`,
     locale: 'en_US',
-
     type: 'website',
-
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Nhat Nguyen Portfolio',
-      },
-    ],
   },
-
   twitter: {
     card: 'summary_large_image',
-
-    title: 'Nhat Nguyen | Software Engineer',
-
+    title: SITE.title,
     description:
       'Building scalable web applications with React, Next.js, NestJS, Spring Boot and AI.',
-
-    images: ['/og-image.png'],
   },
-
   robots: {
     index: true,
     follow: true,
@@ -99,8 +67,38 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-
   category: 'Technology',
+};
+
+export const viewport: Viewport = {
+  themeColor: SITE.themeColor,
+  colorScheme: 'dark',
+};
+
+/** schema.org Person — helps search engines show a rich result for the name. */
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  jobTitle: SITE.role,
+  url: SITE.url,
+  email: `mailto:${CONTACT_EMAIL}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Hanoi',
+    addressCountry: 'VN',
+  },
+  sameAs: SOCIAL_LINKS.map((link) => link.href),
+  knowsAbout: [
+    'React',
+    'Next.js',
+    'TypeScript',
+    'Node.js',
+    'NestJS',
+    'Spring Boot',
+    'MongoDB',
+    'PostgreSQL',
+  ],
 };
 
 export default function RootLayout({
@@ -109,7 +107,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${josefinSans.variable} ${inter.variable}`}>
       <body className="bg-background text-foreground antialiased">
-        {children}
+        <script
+          type="application/ld+json"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static, trusted JSON-LD
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

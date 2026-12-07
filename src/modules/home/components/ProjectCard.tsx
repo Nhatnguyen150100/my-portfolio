@@ -23,9 +23,8 @@ export function ProjectCard({ project, reversed }: ProjectCardProps) {
         >
           <Image
             src={project.image}
-            alt={project.title}
+            alt={`Screenshot of ${project.title}`}
             fill
-            loading="eager"
             sizes="(max-width: 768px) 100vw, 560px"
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
@@ -72,7 +71,7 @@ export function ProjectCard({ project, reversed }: ProjectCardProps) {
               <a
                 href={project.links.demo}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-[15px] font-medium text-foreground/90 transition-colors hover:text-accent-cyan"
               >
                 Live Demo
@@ -83,7 +82,7 @@ export function ProjectCard({ project, reversed }: ProjectCardProps) {
               <a
                 href={project.links.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-[15px] font-medium text-muted transition-colors hover:text-foreground"
               >
                 <Github className="size-4" />
