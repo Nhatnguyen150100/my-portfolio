@@ -9,14 +9,7 @@ export function HeroSection() {
   return (
     <section id="home" className="px-3 pt-3 sm:px-4 sm:pt-4 md:px-6 md:pt-6">
       <div className="hero-panel relative flex min-h-[calc(100dvh-1.5rem)] flex-col justify-center overflow-hidden rounded-[28px] px-6 pt-28 pb-16 sm:px-10 md:rounded-[40px] md:px-16 md:pt-24">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 right-0 h-195 w-190 rounded-full opacity-45 blur-[120px]"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(174,12,167,0.5) 0%, rgba(93,255,255,0.12) 55%, transparent 70%)',
-          }}
-        />
+        <div aria-hidden className="aurora" />
 
         <div
           aria-hidden
