@@ -254,3 +254,66 @@ body {
     animation: none;
   }
 }
+
+/*
+  Spotlight card — a gradient border and soft inner glow that follow the
+  mouse via --spot-x / --spot-y (set by <SpotlightCard>). On touch devices
+  (no hover) a static glow is shown so cards still look finished.
+*/
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 1.25rem;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 55%, transparent);
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(93, 255, 255, 0.7),
+    rgba(174, 12, 167, 0.45) 40%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    500px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(157, 92, 255, 0.1),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before,
+.spotlight-card:hover::after,
+.spotlight-card:focus-within::before {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .spotlight-card::before {
+    opacity: 0.6;
+  }
+}
