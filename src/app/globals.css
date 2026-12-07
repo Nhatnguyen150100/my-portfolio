@@ -271,7 +271,7 @@ body {
 .spotlight-card::before {
   content: "";
   position: absolute;
-  inset: -1px;
+  inset: 0;
   z-index: 1;
   border-radius: inherit;
   padding: 1px;
@@ -308,6 +308,7 @@ body {
 
 .spotlight-card:hover::before,
 .spotlight-card:hover::after,
+.spotlight-card:focus-within::after,
 .spotlight-card:focus-within::before {
   opacity: 1;
 }

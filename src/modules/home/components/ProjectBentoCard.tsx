@@ -35,7 +35,7 @@ export function ProjectBentoCard({ project, size }: ProjectBentoCardProps) {
               ? '(max-width: 768px) 100vw, 640px'
               : '(max-width: 768px) 100vw, 560px'
           }
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
         />
         <div
           aria-hidden

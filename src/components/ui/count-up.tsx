@@ -9,6 +9,8 @@ type CountUpProps = {
   value: string;
   /** Seconds. */
   duration?: number;
+  /** Seconds to wait before counting (e.g. while a parent fades in). */
+  delay?: number;
 };
 
 /**
@@ -16,7 +18,7 @@ type CountUpProps = {
  * SSR and reduced-motion render the final value directly; screen readers
  * always get the final value via the sr-only copy.
  */
-export function CountUp({ value, duration = 1.2 }: CountUpProps) {
+export function CountUp({ value, duration = 1.2, delay = 0 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-40px' });
   const reduce = useReducedMotion();
@@ -30,11 +32,12 @@ export function CountUp({ value, duration = 1.2 }: CountUpProps) {
     }
     const controls = animate(0, parsed.value, {
       duration,
+      delay,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (latest) => setDisplay(formatStat(parsed, latest)),
     });
     return () => controls.stop();
-  }, [value, duration, inView, reduce]);
+  }, [value, duration, delay, inView, reduce]);
 
   return (
     <>

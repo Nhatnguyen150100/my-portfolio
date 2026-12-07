@@ -9,7 +9,7 @@ import { useRef } from 'react';
  * scrolls through it. Reduced motion shows the rail fully filled.
  */
 export function TimelineRail({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLOListElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -22,14 +22,14 @@ export function TimelineRail({ children }: { children: React.ReactNode }) {
   });
 
   return (
-    <ol ref={ref} className="relative mt-6 pl-6">
+    <div ref={ref} className="relative mt-6">
       <span aria-hidden className="absolute inset-y-0 left-0 w-px bg-border" />
       <motion.span
         aria-hidden
         className="absolute inset-y-0 left-0 w-px origin-top bg-gradient-to-b from-accent-cyan to-accent-magenta"
         style={{ scaleY: reduce ? 1 : scaleY }}
       />
-      {children}
-    </ol>
+      <ol className="pl-6">{children}</ol>
+    </div>
   );
 }

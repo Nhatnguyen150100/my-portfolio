@@ -77,7 +77,7 @@ export function HeroSection() {
                     <dt className="text-[13px] text-hint">{stat.label}</dt>
                     <dd className="text-gradient font-display text-[30px] font-bold leading-tight">
                       {stat.countUp ? (
-                        <CountUp value={stat.value} />
+                        <CountUp value={stat.value} delay={0.8} />
                       ) : (
                         stat.value
                       )}
@@ -88,7 +88,7 @@ export function HeroSection() {
             </FadeIn>
           </div>
 
-          <FadeIn delay={0.15} y={0} className="relative">
+          <FadeIn delay={0.15} y={0} className="relative isolate">
             <div
               aria-hidden
               className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[115%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 blur-[90px]"

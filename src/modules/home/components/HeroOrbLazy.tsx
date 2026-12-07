@@ -23,7 +23,7 @@ function hasWebGL(): boolean {
   }
 }
 
-function readDeviceSignals(): DeviceSignals {
+function readDeviceSignals(webgl: boolean): DeviceSignals {
   const nav = navigator as Navigator & {
     deviceMemory?: number;
     connection?: { saveData?: boolean };
@@ -32,7 +32,7 @@ function readDeviceSignals(): DeviceSignals {
     reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)')
       .matches,
     saveData: nav.connection?.saveData === true,
-    webgl: hasWebGL(),
+    webgl,
     viewportWidth: window.innerWidth,
     deviceMemory: nav.deviceMemory,
     hardwareConcurrency: nav.hardwareConcurrency,
@@ -47,7 +47,9 @@ export function HeroOrbLazy({ className }: { className?: string }) {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    if (!shouldRender3D(readDeviceSignals())) return;
+    // Cheap signals first; only probe WebGL (creates a context) if they pass.
+    if (!shouldRender3D(readDeviceSignals(true))) return;
+    if (!hasWebGL()) return;
     // Safari lacks requestIdleCallback. Use a typeof check, not `in`: `in`
     // would narrow `window` to `never` in the fallback branch.
     if (typeof window.requestIdleCallback === 'function') {
@@ -58,6 +60,15 @@ export function HeroOrbLazy({ className }: { className?: string }) {
     }
     const timer = window.setTimeout(() => setEnabled(true), 1200);
     return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setEnabled(false);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
   }, []);
 
   if (!enabled) return null;
