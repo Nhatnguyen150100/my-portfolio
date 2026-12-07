@@ -1,5 +1,5 @@
 import { MotionProvider } from '@/components/providers/motion-provider';
-import { inter, josefinSans } from '@/lib/fonts';
+import { inter, jetbrainsMono, josefinSans } from '@/lib/fonts';
 import { SITE } from '@/lib/site';
 import { CONTACT_EMAIL, SOCIAL_LINKS } from '@/modules/home/data/portfolio';
 import type { Metadata, Viewport } from 'next';
@@ -105,7 +105,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${josefinSans.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`${josefinSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="bg-background text-foreground antialiased">
         <script
           type="application/ld+json"

@@ -46,7 +46,7 @@ export function AboutSection() {
                     {skills.map((skill) => (
                       <li
                         key={skill}
-                        className="rounded-full border border-border bg-surface-strong/50 px-3 py-1 text-[13px] text-muted"
+                        className="rounded-full border border-border bg-surface-strong/50 px-3 py-1 font-mono text-[12.5px] text-muted"
                       >
                         {skill}
                       </li>

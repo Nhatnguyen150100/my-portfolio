@@ -27,7 +27,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <span className="text-gradient text-sm font-semibold uppercase tracking-[0.2em]">
+        <span className="text-gradient font-mono text-[13px] font-semibold uppercase tracking-[0.15em]">
           {eyebrow}
         </span>
       ) : null}

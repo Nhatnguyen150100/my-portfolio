@@ -1,4 +1,4 @@
-import { Inter, Josefin_Sans } from 'next/font/google';
+import { Inter, JetBrains_Mono, Josefin_Sans } from 'next/font/google';
 
 // Display font — used for headings and hero title.
 export const josefinSans = Josefin_Sans({
@@ -15,4 +15,13 @@ export const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
   display: 'swap',
+});
+
+// Mono accent — eyebrows, tags and dates. Gives the "developer" texture
+// without touching body copy readability.
+export const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+  weight: ['400', '500', '600'],
 });

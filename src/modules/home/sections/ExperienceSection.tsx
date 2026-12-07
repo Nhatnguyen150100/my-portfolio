@@ -104,7 +104,9 @@ function TimelineRow({ item }: { item: TimelineItem }) {
       <span className="absolute -left-[31px] top-1.5 size-3 rounded-full bg-gradient-accent ring-4 ring-background" />
 
       {item.period ? (
-        <p className="text-gradient text-sm font-semibold">{item.period}</p>
+        <p className="text-gradient font-mono text-[13px] font-semibold">
+          {item.period}
+        </p>
       ) : null}
       <h4 className="mt-1 text-[18px] font-semibold text-foreground">
         {item.title}
@@ -156,7 +158,7 @@ function TimelineRow({ item }: { item: TimelineItem }) {
           {item.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-full border border-border bg-surface-strong/40 px-2.5 py-0.5 text-[12px] text-hint"
+              className="rounded-full border border-border bg-surface-strong/40 px-2.5 py-0.5 font-mono text-[11.5px] text-hint"
             >
               {tag}
             </li>
