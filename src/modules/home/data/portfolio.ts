@@ -32,7 +32,7 @@ export const PROFILE = {
   firstName: "Hi, I'm Nhat Nguyen",
   role: 'Software Engineer',
   bio: "Software Engineer specializing in React, Next.js, Node.js, NestJS, and Spring Boot. I enjoy building scalable web applications with clean architecture, intuitive user experiences, and maintainable code. Recently, I've also been exploring AI-powered applications, automation, and modern developer tools to create smarter software solutions.",
-  avatar: '/images/avatar.webp',
+  portrait: '/images/portrait.webp',
   /** Quick facts shown under the hero copy. */
   stats: [
     // A year should not count up from 0.

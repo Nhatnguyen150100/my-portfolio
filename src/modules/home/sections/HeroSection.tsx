@@ -13,7 +13,7 @@ export function HeroSection() {
       <div className="hero-panel relative flex min-h-[calc(100dvh-1.5rem)] flex-col justify-center overflow-hidden rounded-[28px] px-6 pt-28 pb-16 sm:px-10 md:rounded-[40px] md:px-16 md:pt-24">
         <div aria-hidden className="aurora" />
 
-        <div className="relative mx-auto grid w-full max-w-350 items-center gap-10 md:grid-cols-[1.4fr_1fr] md:gap-12">
+        <div className="relative mx-auto grid w-full max-w-350 items-center gap-12 md:grid-cols-[1.15fr_1fr]">
           <div className="max-w-auto">
             <Typewriter
               segments={[
@@ -82,20 +82,15 @@ export function HeroSection() {
             </FadeIn>
           </div>
 
-          {/* Avatar: plain photo, no frame. */}
-          <FadeIn
-            delay={0.15}
-            y={0}
-            className="order-first flex justify-center md:order-none md:justify-end"
-          >
-            <div className="relative aspect-square w-full max-w-50 sm:max-w-60 md:max-w-85 lg:max-w-100">
+          <FadeIn delay={0.15} y={0}>
+            <div className="relative mx-auto aspect-4/3 w-full max-w-170">
               <Image
-                src={PROFILE.avatar}
+                src={PROFILE.portrait}
                 alt="Portrait of Nhat Nguyen"
                 fill
                 priority
-                sizes="(max-width: 640px) 200px, (max-width: 1024px) 340px, 400px"
-                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 680px"
+                className="object-contain object-bottom drop-shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
               />
             </div>
           </FadeIn>
